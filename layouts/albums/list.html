@@ -1,0 +1,25 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+{{- with .RegularPages }}
+<div class="album-index">
+  {{- range . }}
+  {{- $p := . }}
+  {{- $c := "" }}
+  {{- with $p.Params.cover }}{{ $c = $p.Resources.Get (printf "images/%s" .) }}{{ end }}
+  {{- if not $c }}{{ with index ($p.Params.photos | default slice) 0 }}{{ $c = $p.Resources.Get (printf "images/%s" .file) }}{{ end }}{{ end }}
+  <a class="album-card" href="{{ $p.RelPermalink }}">
+    {{- with $c }}
+    {{- $t := .Fill "600x400 Smart q80 webp" }}
+    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+    {{- end }}
+    <span class="album-card-title">{{ $p.Title }}</span>
+    <span class="album-card-meta">{{ $p.Date.Format "January 2006" }} · {{ len ($p.Params.photos | default slice) }} photos</span>
+  </a>
+  {{- end }}
+</div>
+{{- else }}
+<p>No public albums yet.</p>
+{{- end }}
+{{- end }}

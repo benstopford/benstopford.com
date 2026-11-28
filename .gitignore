@@ -1,3 +1,9 @@
 public/
 .DS_Store
 .hugo_build.lock
+
+# Photo album script: R2 credentials and local zip output
+.r2.env
+.album-build/
+__pycache__/
+resources/_gen/

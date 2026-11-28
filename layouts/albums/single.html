@@ -1,0 +1,69 @@
+{{- define "main" }}
+{{- /*
+  Photo album page. Front matter is written by scripts/album.py:
+    albumKey  folder name of this album in the R2 bucket
+    zip       { file, bytes }  zip of all originals, stored in R2
+    photos    list of { file, original, bytes, caption }
+              file:     web-size JPEG in this bundle's images/ folder
+              original: full-size original in R2 at <originalsBaseURL>/<albumKey>/<original>
+  Thumbnails and the screen-size versions are made by Hugo from images/.
+*/ -}}
+{{- $base := strings.TrimSuffix "/" (site.Params.albums.originalsBaseURL | default "") }}
+{{- if not $base }}{{ warnf "albums: params.albums.originalsBaseURL is not set, so %s has no download links" .Path }}{{ end }}
+{{- $key := .Params.albumKey | default .File.ContentBaseName }}
+{{- $photos := .Params.photos | default slice }}
+
+<article class="post-single album">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+    <div class="album-meta">
+      <span>{{ .Date.Format "2 January 2006" }}</span>
+      <span>{{ len $photos }} photos</span>
+      {{- if and $base .Params.zip }}
+      <a class="album-download-all" href="{{ $base }}/{{ $key }}/{{ .Params.zip.file }}" download>
+        Download all{{ with .Params.zip.bytes }} ({{ lang.FormatNumber 0 (div (float .) 1048576) }} MB){{ end }}
+      </a>
+      {{- end }}
+    </div>
+  </header>
+
+  {{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+
+  <div class="album-grid" id="album-grid">
+    {{- range $i, $ph := $photos }}
+    {{- $img := $.Resources.Get (printf "images/%s" $ph.file) }}
+    {{- if not $img }}{{ errorf "album %s: images/%s is listed in front matter but missing" $.Path $ph.file }}{{ end }}
+    {{- $thumb := $img.Fill "480x480 Smart q78 webp" }}
+    {{- $mid := $img }}{{ if gt (math.Max $img.Width $img.Height) 1600 }}{{ $mid = $img.Fit "1600x1600 q82" }}{{ end }}
+    <a class="album-item" href="{{ $img.RelPermalink }}"
+       data-index="{{ $i }}"
+       data-src="{{ $img.RelPermalink }}"
+       data-srcset="{{ $mid.RelPermalink }} {{ $mid.Width }}w, {{ $img.RelPermalink }} {{ $img.Width }}w"
+       {{- if $base }} data-original="{{ $base }}/{{ $key }}/{{ $ph.original }}"{{ end }}
+       {{- with $ph.bytes }} data-bytes="{{ . }}"{{ end }}
+       {{- with $ph.caption }} data-caption="{{ . }}"{{ end }}>
+      <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
+           alt="{{ $ph.caption | default (printf "Photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
+    </a>
+    {{- end }}
+  </div>
+</article>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lightbox-stage">
+    <img class="lightbox-img" alt="" sizes="100vw">
+  </div>
+  <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">&times;</button>
+  <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+  <div class="lightbox-bar">
+    <span class="lightbox-count"></span>
+    <span class="lightbox-caption"></span>
+    <a class="lightbox-download" download>Download original</a>
+  </div>
+</div>
+
+{{- $js := resources.Get "js/album-lightbox.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}

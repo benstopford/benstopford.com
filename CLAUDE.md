@@ -15,6 +15,13 @@ Ben Stopford's personal site and blog. It was migrated from WordPress to Hugo in
 - Custom header: `layouts/partials/header.html`.
 - `static/uploads/`: PDFs, slides and downloads. `static/old/`: the pre-WordPress site, kept as-is.
 
+## Photo albums
+- Shared photo albums live in `content/albums/<slug>/` (page bundle). `images/` holds web-size copies (2560px, no EXIF/GPS) that Hugo turns into thumbnails; full-size originals and a zip of the album are in a Cloudflare R2 bucket under `<slug>/`.
+- Make one with `python3 scripts/album.py <folder> --title "..."` (needs `pip install Pillow boto3`, plus `pillow-heif` for HEIC). Flags: `--draft`, `--listed`, `--no-upload`, `--force`, `--size`. R2 credentials go in `.r2.env` (gitignored): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
+- Templates: `layouts/albums/single.html` and `list.html`, lightbox in `assets/js/album-lightbox.js`, styles in `assets/css/extended/albums.css`.
+- Albums are unlisted by default: link only, `noindex`, not in feeds, sitemap or the homepage. `--listed` puts one on `/albums/`.
+- Config in `hugo.toml`: `permalinks.albums` (URL path) and `params.albums.originalsBaseURL` (R2 public URL). Both still to be decided; with no base URL the pages build but have no download links.
+
 ## Old URL compatibility
 GitHub Pages can't do server-side redirects, so:
 - `/category/<name>/` and `/tag/<name>/` are static meta-refresh pages under `static/category/` and `static/tag/`, pointing at `/categories/<name>/` and `/tags/<name>/` (or `/posts/` for categories that no longer exist).
