@@ -2,6 +2,9 @@
 title: "SSD performance 2015"
 date: 2015-05-01
 slug: "ssd-performance-2015"
+url: "/ssd-performance-2015/"
+aliases:
+  - "/2015/05/01/ssd-performance-2015/"
 ---
 
 There is significant benefit to be found using SSD's these days. The benefits come largely from concurrency, as well as faster PCIe access. There are some numbers below that show the difference in read and write performance over sequential and random workloads.

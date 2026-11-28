@@ -9,6 +9,6 @@ This presentation, given on the Software Architecture course at the University o
 
 **[The Architect's Two Hats](http://www.slideshare.net/benstopford/the-architects-two-hats "The Architect's Two Hats")**
 
-<iframe src="http://www.slideshare.net/slideshow/embed_code/7570157" width="850" height="625" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="https://www.slideshare.net/slideshow/embed_code/7570157" width="850" height="625" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 View more [presentations](http://www.slideshare.net/) from [Ben Stopford](http://www.slideshare.net/benstopford)

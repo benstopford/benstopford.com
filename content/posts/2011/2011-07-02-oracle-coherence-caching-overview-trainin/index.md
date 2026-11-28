@@ -17,7 +17,7 @@ Introductory:
 More Advanced:
 
 - [Performing Joins in the Cluster](/2009/11/20/how-to-perform-efficient-cross-cache-joins-in-coherence/)
-- [Balancing Replication and Partitioning with Star Schemas](/2011/05/09/efficiently-modelling-normalised-data-in-coherence-using-star-schemas/)
+- [Balancing Replication and Partitioning with Star Schemas](/2011/09/22/achieving-fast-joins-in-distributed-data-stores-through-the-application-of-snowflake-schemas-and-the-connected-replication-pattern-2/)
 
 Stuff that can trip you up:
 

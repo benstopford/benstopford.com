@@ -2,6 +2,9 @@
 title: "Confluent's Microservices with Kafka Series Part I: The Data Dichotomy - Rethinking the Way we Treat Data and Services"
 date: 2017-12-06
 slug: "confluents-microservices-kafka-part-1-data-dichotomy-rethinking-way-treat-data-services"
+url: "/confluents-microservices-kafka-part-1-data-dichotomy-rethinking-way-treat-data-services/"
+aliases:
+  - "/2017/12/06/confluents-microservices-kafka-part-1-data-dichotomy-rethinking-way-treat-data-services/"
 ---
 
  

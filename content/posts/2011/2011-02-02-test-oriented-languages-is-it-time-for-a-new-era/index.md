@@ -76,6 +76,6 @@ The paper was presented at the IEEE International Conference on Software Testi
 
 **[Test-Oriented Languages: Is it time for a new era?](http://www.slideshare.net/benstopford/testoriented-languages-is-it-time-for-a-new-era "Test-Oriented Languages: Is it time for a new era?")**
 
-<iframe src="http://www.slideshare.net/slideshow/embed_code/7570486" width="750" height="550" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="https://www.slideshare.net/slideshow/embed_code/7570486" width="750" height="550" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 View more [presentations](http://www.slideshare.net/) from [Ben Stopford](http://www.slideshare.net/benstopford)

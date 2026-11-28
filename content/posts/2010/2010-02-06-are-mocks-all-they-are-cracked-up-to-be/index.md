@@ -20,7 +20,7 @@ Anyway, I was asked to talk at a small symposium on Refactoring and Testing so I
 
 **[Refactoring tested code - has mocking gone wrong?](http://www.slideshare.net/benstopford/refactoring-tested-code-has-mocking-gone-wrong "Refactoring tested code - has mocking gone wrong?")**
 
-<iframe src="http://www.slideshare.net/slideshow/embed_code/7569895" width="825" height="625" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="https://www.slideshare.net/slideshow/embed_code/7569895" width="825" height="625" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 View more [presentations](http://www.slideshare.net/) from [Ben Stopford](http://www.slideshare.net/benstopford)
 

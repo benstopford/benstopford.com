@@ -6,7 +6,7 @@ categories:
 slug: "the-online-calculator-do-they-think-about-the-wider-system"
 ---
 
-This test is designed for the Business Analyst interview process. Like all tests it covers a core skill. In this case writing up a requirement/story. However, like the developer test ([here](/2010/10/14/the-iffy-tractor-can-they-code-oo/)), it probes something specific in a bit more detail; whether they think about the existing system, not just the requirement to be covered. The test is short and simple:
+This test is designed for the Business Analyst interview process. Like all tests it covers a core skill. In this case writing up a requirement/story. However, like the developer test ([here](/2011/05/11/the-iffy-tractor-can-they-code-oo/)), it probes something specific in a bit more detail; whether they think about the existing system, not just the requirement to be covered. The test is short and simple:
 
 > Online Calculator
 > 
