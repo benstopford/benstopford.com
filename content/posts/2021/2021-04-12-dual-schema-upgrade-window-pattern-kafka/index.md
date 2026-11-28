@@ -2,6 +2,9 @@
 title: "Dual Schema Upgrade Window Pattern (Kafka)"
 date: 2021-04-12
 slug: "dual-schema-upgrade-window-pattern-kafka"
+url: "/dual-schema-upgrade-window-pattern-kafka/"
+aliases:
+  - "/2021/04/12/dual-schema-upgrade-window-pattern-kafka/"
 ---
 
 Most of the time backward compatibility between schemas can be maintained through additive changes (i.e., new fields, but not moves or deletes). But periodically schemas will need upgrading in a non-backward-compatible way. The most common approach for this is Dual Schema Upgrade Window, where we create two topics, orders-v1 and orders-v2, for messages with the old and new schemas, respectively. Assuming orders are mastered by the orders service, this gives you a few options:  

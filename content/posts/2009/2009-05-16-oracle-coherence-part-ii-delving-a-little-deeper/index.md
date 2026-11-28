@@ -90,5 +90,5 @@ See also:
 - Running code samples in [coherence-bootstrap](https://github.com/benstopford/coherence-bootstrap) on github
 - [Coherence Part I: An Introduction](/2009/03/04/oracle-coherence-part-i-an-introduction/)
 - [Coherence Part III: The Coherence Toolbox](/2009/07/19/oraclecoherence-part-iii-the-coherence-toolbox/)
-- [Coherence Part IV: Merging Data And Processing](../2009/08/29/oraclecoherence-part-iv-merging-data-and-processing/ "<p>Most people who have been in contact with Oracle Coherence have had that fantastic penny-dropping moment where the see the potential of merging data and processing.  They see to possibilities arising from a distributed computing framework that doesn’t need to ship around large data fragments like a compute grid would.  The data is already there. [...]</p>")
+- [Coherence Part IV: Merging Data And Processing](/2009/08/29/oraclecoherence-part-iv-merging-data-and-processing/ "<p>Most people who have been in contact with Oracle Coherence have had that fantastic penny-dropping moment where the see the potential of merging data and processing.  They see to possibilities arising from a distributed computing framework that doesn’t need to ship around large data fragments like a compute grid would.  The data is already there. [...]</p>")
 - [POF Internals](/2014/04/12/pof-pimer/)

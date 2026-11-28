@@ -54,7 +54,7 @@ Implementing such a join efficiently involves using [affinity](http://wiki.tango
 
 <div style="text-align: center;"><img src="images/Key-Associated-Joins1-300x161.png" alt=""></div>
 
-I discussed this in some detail, along with the problems it brings up, in an associated article ([here](../2009/08/22/the-trials-of-merging-data-and-processing-in-coherence-why-it-doesnt-quite-just-work/)), in particular the problems that arise from the Coherence threading model. However if you read this post you’ll probably guess how performing a join naturally follows on from the idea of collocated processing.
+I discussed this in some detail, along with the problems it brings up, in an associated article ([here](/2009/08/30/the-trials-of-merging-data-and-processing-in-coherence-why-it-doesnt-quite-just-work/)), in particular the problems that arise from the Coherence threading model. However if you read this post you’ll probably guess how performing a join naturally follows on from the idea of collocated processing.
 
 So lets look at how we do it using the [Northwind Database Schema](http://www.telerik.com/help/aspnet/grid/images/grd_NorthwindDatabase.gif) we used above. You wish to perform a query which, in SQL would be represented as such:
 
@@ -112,7 +112,7 @@ public Object aggregate(Set orders) {
 
 There is a better example of this (which you can run) [here](https://github.com/benstopford/coherence-bootstrap/blob/master/src/com/benstopford/coherence/bootstrap/morecomplex/JoinTwoCachesUsingBackingMapAccessAndKeyAssociation.java).
 
-This method allows efficient joining of data across the cluster without shipping any data around. It works because we force Coherence to collocate Orders and OrderDetails with the same OrderId using [Affinity](http://wiki.tangosol.com/display/COH35UG/Data+Affinity). We then subvert the problems with the threading model (see [here](../2009/08/22/the-trials-of-merging-data-and-processing-in-coherence-why-it-doesnt-quite-just-work/)) by hitting the backing map directly.
+This method allows efficient joining of data across the cluster without shipping any data around. It works because we force Coherence to collocate Orders and OrderDetails with the same OrderId using [Affinity](http://wiki.tangosol.com/display/COH35UG/Data+Affinity). We then subvert the problems with the threading model (see [here](/2009/08/30/the-trials-of-merging-data-and-processing-in-coherence-why-it-doesnt-quite-just-work/)) by hitting the backing map directly.
 
 There is one last trick that you may need to be aware of. The use case here was simplified because both tables have the same primary key. This is not always the case. If OrderDetails had a different PK, say OrderDetailsId, then we would not be able to access the OrderDetails backing map directly via the OrderId, instead we'd have to scan all objects in the backing map to look for it. The trick in this case is simply to set up your data model so that your OrderDetailsId is always derivable from the OrderId and other parameters that are mandatory in the query.
 
@@ -120,7 +120,7 @@ Using these two methods you can implement any type of join efficiently in Cohere
 
 **Related Posts:**
 
-Find out how to do any join efficiently regardless of the key by applying snowflake schemas to manage replication and partitioning ([HERE](/2011/09/22/achieving-fast-joins-in-distributed-data-stores-through-the-application-of-snowflake-schemas-and-the-connected-replication-pattern-2/) and a bit more [here](/2011/05/09/efficiently-modelling-normalised-data-in-coherence-using-star-schemas/) and [here](/2011/01/27/beyond-the-data-grid-building-a-normalised-data-store-using-coherence/))
+Find out how to do any join efficiently regardless of the key by applying snowflake schemas to manage replication and partitioning ([HERE](/2011/09/22/achieving-fast-joins-in-distributed-data-stores-through-the-application-of-snowflake-schemas-and-the-connected-replication-pattern-2/) and a bit more [here](/2011/01/27/beyond-the-data-grid-building-a-normalised-data-store-using-coherence/) and [here](/2011/01/27/beyond-the-data-grid-building-a-normalised-data-store-using-coherence/))
 
 See JK's post on Join filters [here](http://thegridman.com/coherence/coherence-backing-map-filter-queries-and-cache-join-queries/) (much better than mine ;-))
 

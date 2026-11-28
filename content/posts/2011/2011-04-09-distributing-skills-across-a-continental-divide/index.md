@@ -11,7 +11,7 @@ All credit to Amey Dhoke, Greg Gigon, Kuldeep Singh and Amit Chhajed for putting
 
 **[Ideas for Distributing Skills Across a Continental Divide](http://www.slideshare.net/benstopford/ideas-for-distributing-skills-across-a-continental-divide "Ideas for Distributing Skills Across a Continental Divide")**
 
-<iframe src="http://www.slideshare.net/slideshow/embed_code/7570484" width="825" height="650" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="https://www.slideshare.net/slideshow/embed_code/7570484" width="825" height="650" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 View more [presentations](http://www.slideshare.net/) from [Ben Stopford](http://www.slideshare.net/benstopford)
 

@@ -2,6 +2,9 @@
 title: "Event Driven Microservices Online Talk Series for Confluent"
 date: 2017-04-26
 slug: "event-driven-microservices-online-talk-series-confluent"
+url: "/event-driven-microservices-online-talk-series-confluent/"
+aliases:
+  - "/2017/04/26/event-driven-microservices-online-talk-series-confluent/"
 ---
 
 Here are the videos for a three-part online talk series on implementing event driven microservices with Kafka. Also a panel discussion with Sam Newman & Jay Kreps

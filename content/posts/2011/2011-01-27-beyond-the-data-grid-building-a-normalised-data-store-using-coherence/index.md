@@ -16,7 +16,7 @@ We’ve developed a mechanism for managing normalisation based on a variant of t
 
 **[Beyond The Data Grid: Coherence, Normalisation, Joins and Linear Scalability](http://www.slideshare.net/benstopford/beyond-the-data-grid-coherence-normalisation-joins-and-linear-scalability "Beyond The Data Grid: Coherence, Normalisation, Joins and Linear Scalability")**
 
-<iframe src="http://www.slideshare.net/slideshow/embed_code/7568980" width="750" height="600" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
+<iframe src="https://www.slideshare.net/slideshow/embed_code/7568980" width="750" height="600" frameborder="0" marginwidth="0" marginheight="0" scrolling="no"></iframe>
 
 View more [presentations](http://www.slideshare.net/) from [Ben Stopford](http://www.slideshare.net/benstopford)
 

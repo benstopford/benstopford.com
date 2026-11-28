@@ -2,6 +2,9 @@
 title: "The Book of Ben - by Piers Stockwell"
 date: 2015-02-25
 slug: "the-book-of-ben-by-piers-stockwell"
+url: "/the-book-of-ben-by-piers-stockwell/"
+aliases:
+  - "/2015/02/25/the-book-of-ben-by-piers-stockwell/"
 ---
 
 <div style="text-align: center;"><img src="images/piers.png" alt=""></div>

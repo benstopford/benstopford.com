@@ -29,3 +29,15 @@ theme = "PaperMod"
     name = "About"
     url = "/aboutme/"
     weight = 2
+
+# Old WordPress feed URL (/feed/). GitHub Pages can't 301, so the same RSS
+# is also written to /feed/index.html, which feed readers parse fine.
+[outputFormats.FeedCompat]
+  mediaType = "text/html"
+  baseName = "index"
+  path = "feed"
+  isPlainText = false
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "FeedCompat"]
