@@ -30,4 +30,4 @@ GitHub Pages can't do server-side redirects, so:
 - Don't push, change DNS, or touch the old WordPress hosting without asking first.
 - The old hosting is only cancelled after the URL checks pass and there is a full backup of it, including `wp-content/uploads`.
 - Ask when there is a real decision to make. Summarise what was done after each stage.
-- WordPress comments were not migrated. Whether to add Giscus is Ben's decision.
+- WordPress comments were not migrated, and Ben does not want comments on the site (decided Nov 2026). Do not add Giscus or any other comment system.

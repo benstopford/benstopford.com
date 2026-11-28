@@ -3,7 +3,9 @@ title: "Best Man's Speech for Piers 'I love techno' Stockwell"
 date: 2014-05-15
 coverImage: "all-piers-e1400146794322.jpg"
 slug: "best-mans-speech-for-piers-i-love-techno-stockwell"
-draft: true
+url: "/best-mans-speech-for-piers-i-love-techno-stockwell/"
+aliases:
+  - "/2014/05/15/best-mans-speech-for-piers-i-love-techno-stockwell/"
 ---
 
 Piers, Piers, Piers, Piers, Piers. The man, the lifestyle, the brazen confidence, the obsessional nature and of course the infamy. One might argue that he is himself a walking best man’s speech. Yet behind the beaming smile and bumbling nature is a man we all know to have the most wonderful heart, a man whose enjoyment for all aspects of life beam through everything that he does.
