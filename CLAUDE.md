@@ -20,7 +20,7 @@ GitHub Pages can't do server-side redirects, so:
 - `/category/<name>/` and `/tag/<name>/` are static meta-refresh pages under `static/category/` and `static/tag/`, pointing at `/categories/<name>/` and `/tags/<name>/` (or `/posts/` for categories that no longer exist).
 - `/feed/` is a second copy of the RSS feed (output format `FeedCompat` in `hugo.toml`, template `layouts/index.feedcompat.html`). Feed readers don't follow meta-refresh, so it is a real feed, not a redirect.
 - Moved pages use front matter `aliases:`.
-- `/wp-content/uploads/...` links are not covered yet.
+- Old `/wp-content/uploads/...` URLs are deliberately not restored (Ben's decision, Nov 2026). Every upload a post used was copied into its bundle, so they only matter for links from other sites.
 
 ## Commands
 - `hugo server` to preview, `hugo --minify` to build (output in `public/`, gitignored).
@@ -28,6 +28,6 @@ GitHub Pages can't do server-side redirects, so:
 
 ## Rules from Ben
 - Don't push, change DNS, or touch the old WordPress hosting without asking first.
-- The old hosting is only cancelled after the URL checks pass and there is a full backup of it, including `wp-content/uploads`.
+- The old WordPress hosting was cancelled long before the migration was verified, so there is no backup of it.
 - Ask when there is a real decision to make. Summarise what was done after each stage.
 - WordPress comments were not migrated, and Ben does not want comments on the site (decided Nov 2026). Do not add Giscus or any other comment system.
