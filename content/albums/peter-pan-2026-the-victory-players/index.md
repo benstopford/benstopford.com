@@ -2,7 +2,7 @@
 title: "Peter Pan 2026 - The Victory Players"
 date: 2026-11-26T20:07:33
 albumKey: "peter-pan-2026-the-victory-players"
-# albumCover: file name from the photos list to use on the albums index
+albumCover: "dsc_4458.jpg"
 zip:
   file: "peter-pan-2026-the-victory-players.zip"
   bytes: 1055232728

@@ -12,7 +12,14 @@
   {{- $p := . }}
   {{- $photos := $p.Params.photos | default slice }}
   {{- $c := "" }}
-  {{- with $p.Params.albumCover }}{{ $c = $p.Resources.Get (printf "images/%s" .) }}{{ end }}
+  {{- /* albumCover can be written as in the camera folder ("DSC_4458" or
+         "DSC_4458.jpg"); web copies are lower case .jpg. */ -}}
+  {{- with $p.Params.albumCover }}
+    {{- $name := lower . }}{{ if not (path.Ext $name) }}{{ $name = printf "%s.jpg" $name }}{{ end }}
+    {{- $c = $p.Resources.Get (printf "images/%s" $name) }}
+    {{- if not $c }}{{ $c = $p.Resources.Get (printf "images/%s.jpg" (strings.TrimSuffix (path.Ext $name) $name)) }}{{ end }}
+    {{- if not $c }}{{ warnf "album %s: albumCover %q is not one of its photos; using the first photo" $p.Path . }}{{ end }}
+  {{- end }}
   {{- if not $c }}{{ with index $photos 0 }}{{ $c = $p.Resources.Get (printf "images/%s" .file) }}{{ end }}{{ end }}
   <a class="album-card" href="{{ $p.RelPermalink }}">
     {{- with $c }}

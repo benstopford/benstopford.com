@@ -128,7 +128,7 @@ def yaml_str(s):
     return json.dumps(s, ensure_ascii=False)
 
 
-def write_page(path, title, date, description, slug, zip_info, photos, listed, draft):
+def write_page(path, title, date, description, slug, zip_info, photos, listed, draft, cover=None):
     lines = [
         "---",
         f"title: {yaml_str(title)}",
@@ -140,7 +140,8 @@ def write_page(path, title, date, description, slug, zip_info, photos, listed, d
         lines.append(f"description: {yaml_str(description)}")
     lines += [
         f"albumKey: {yaml_str(slug)}",
-        "# albumCover: file name from the photos list to use on the albums index",
+        (f"albumCover: {yaml_str(cover)}" if cover else
+         "# albumCover: photo to use on the albums index, e.g. \"DSC_4458\" (default: the first)"),
         "zip:",
         f"  file: {yaml_str(zip_info['file'])}",
         f"  bytes: {zip_info['bytes']}",
@@ -218,6 +219,7 @@ def main():
     ap.add_argument("--description", default="", help="one line shown under the title")
     ap.add_argument("--unlisted", action="store_true",
                     help="keep the album off the /albums/ index: link only, hidden from search engines")
+    ap.add_argument("--cover", help="photo to use as the album cover, e.g. DSC_4458 (default: the first)")
     ap.add_argument("--draft", action="store_true", help="mark the page as a draft so it isn't published yet")
     ap.add_argument("--size", type=int, default=2560, help="long edge of the web copies in pixels (default 2560)")
     ap.add_argument("--quality", type=int, default=82, help="JPEG quality of the web copies (default 82)")
@@ -242,6 +244,10 @@ def main():
         print(f"  skipping {s}")
     if not sources:
         sys.exit("No photos found.")
+    if args.cover and not any(os.path.splitext(p.name.lower())[0] == os.path.splitext(args.cover.lower())[0]
+                              for p in sources):
+        shutil.rmtree(page_dir)
+        sys.exit(f"--cover {args.cover}: no photo with that name in {folder}")
 
     print(f"Making web copies of {len(sources)} photos ...")
     photos, used = [], set()
@@ -279,9 +285,18 @@ def main():
             upload(s3, bucket, ph["src"], f"{slug}/{ph['original']}")
         upload(s3, bucket, zip_path, f"{slug}/{zip_path.name}")
 
+    cover = None
+    if args.cover:
+        want = os.path.splitext(args.cover.lower())[0]
+        match = [p for p in photos if os.path.splitext(p["file"])[0] == want
+                 or os.path.splitext(p["src"].name.lower())[0] == want]
+        if not match:
+            sys.exit(f"--cover {args.cover}: no photo with that name in {folder}")
+        cover = match[0]["file"]
+
     date = (dt.datetime.strptime(args.date, "%Y-%m-%d") if args.date
             else min(p["when"] for p in photos)).replace(microsecond=0)
-    write_page(page_dir / "index.md", title, date, args.description, slug, zip_info, photos, not args.unlisted, args.draft)
+    write_page(page_dir / "index.md", title, date, args.description, slug, zip_info, photos, not args.unlisted, args.draft, cover)
 
     web_mb = sum(f.stat().st_size for f in (page_dir / "images").iterdir()) / 1048576
     print(f"\nDone: {page_dir.relative_to(REPO)}/index.md, {len(photos)} photos, "
