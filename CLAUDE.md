@@ -17,6 +17,7 @@ Ben Stopford's personal site and blog. It was migrated from WordPress to Hugo in
 
 ## Photo albums
 - Shared photo albums live in `content/albums/<slug>/` (page bundle). `images/` holds web-size copies (2560px, no EXIF/GPS) that Hugo turns into thumbnails; full-size originals and a zip of the album are in a Cloudflare R2 bucket under `<slug>/`.
+- Review before merging: `python3 scripts/stage_album.py` uploads a noindex copy of the album pages to R2 under `staging/` (https://photos.benstopford.com/staging/albums/index.html).
 - Make one with `python3 scripts/album.py <folder> --title "..."` (needs `pip install Pillow boto3`, plus `pillow-heif` for HEIC). Flags: `--draft`, `--unlisted`, `--no-upload`, `--force`, `--size`. R2 credentials go in `.r2.env` (gitignored): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
 - Templates: `layouts/albums/single.html` and `list.html`, lightbox in `assets/js/album-lightbox.js`, styles in `assets/css/extended/albums.css`.
 - `/albums/` (`layouts/albums/list.html`) is the album index, reached from the homepage only by the Photography link in `data/homepage.yaml` (no menu item, Ben's choice): a cover tile per album, newest first. `albumCover` in front matter picks the cover (not `cover`, which PaperMod uses).
