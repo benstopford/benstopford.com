@@ -34,9 +34,12 @@
     {{- range $i, $ph := $photos }}
     {{- $img := $.Resources.Get (printf "images/%s" $ph.file) }}
     {{- if not $img }}{{ errorf "album %s: images/%s is listed in front matter but missing" $.Path $ph.file }}{{ end }}
-    {{- $thumb := $img.Fill "480x480 Smart q78 webp" }}
+    {{- /* Thumbnails keep their shape: 500px tall (sharp on retina at the
+           ~250px row height), and the row layout in albums.css scales them. */ -}}
+    {{- $thumb := $img.Resize "x500 q78 webp" }}
+    {{- $ratio := div (float $img.Width) $img.Height }}
     {{- $mid := $img }}{{ if gt (math.Max $img.Width $img.Height) 1600 }}{{ $mid = $img.Fit "1600x1600 q82" }}{{ end }}
-    <a class="album-item" href="{{ $img.RelPermalink }}"
+    <a class="album-item" href="{{ $img.RelPermalink }}" style="--r:{{ printf "%.4f" $ratio }}"
        data-index="{{ $i }}"
        data-src="{{ $img.RelPermalink }}"
        data-srcset="{{ $mid.RelPermalink }} {{ $mid.Width }}w, {{ $img.RelPermalink }} {{ $img.Width }}w"
