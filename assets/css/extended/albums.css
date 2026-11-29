@@ -10,10 +10,16 @@
 .album-grid { --row: 250px; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 24px;
   width: min(1400px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
 .album-grid::after { content: ""; flex-grow: 999999; }
-.album-item { position: relative; display: block; flex-grow: calc(var(--r) * 100); flex-basis: calc(var(--r) * var(--row));
-  aspect-ratio: var(--r); overflow: hidden; background: var(--tertiary); box-shadow: none; }
+.album-cell { position: relative; flex-grow: calc(var(--r) * 100); flex-basis: calc(var(--r) * var(--row)); aspect-ratio: var(--r); }
+.album-item { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--tertiary); box-shadow: none; }
 .album-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; transition: transform .2s ease; }
-.album-item:hover img { transform: scale(1.03); }
+.album-cell:hover .album-item img { transform: scale(1.03); }
+/* Download button on each thumbnail: shows on hover (always on touch screens). */
+.album-dl { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.55); color: #fff; box-shadow: none; opacity: 0; transition: opacity .15s ease; }
+.album-dl:hover { background: rgba(0,0,0,.8); }
+.album-cell:hover .album-dl, .album-dl:focus-visible { opacity: 1; }
+@media (hover: none) { .album-dl { opacity: .85; width: 30px; height: 30px; right: 5px; bottom: 5px; } }
 @media (max-width: 900px) { .album-grid { --row: 180px; } }
 @media (max-width: 600px) { .album-grid { --row: 120px; gap: 3px; width: calc(100vw - 16px); } }
 

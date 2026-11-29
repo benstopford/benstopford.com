@@ -40,7 +40,8 @@
     {{- $thumb := $img.Resize "x500 q78 webp" }}
     {{- $ratio := div (float $img.Width) $img.Height }}
     {{- $mid := $img }}{{ if gt (math.Max $img.Width $img.Height) 1600 }}{{ $mid = $img.Fit "1600x1600 q82" }}{{ end }}
-    <a class="album-item" href="{{ $img.RelPermalink }}" style="--r:{{ printf "%.4f" $ratio }}"
+    <div class="album-cell" style="--r:{{ printf "%.4f" $ratio }}">
+    <a class="album-item" href="{{ $img.RelPermalink }}"
        data-index="{{ $i }}"
        data-src="{{ $img.RelPermalink }}"
        data-srcset="{{ $mid.RelPermalink }} {{ $mid.Width }}w, {{ $img.RelPermalink }} {{ $img.Width }}w"
@@ -50,6 +51,14 @@
       <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}"
            alt="{{ $ph.caption | default (printf "Photo %d" (add $i 1)) }}" loading="lazy" decoding="async">
     </a>
+    {{- if $base }}
+    <a class="album-dl" href="{{ $base }}/{{ $key }}/{{ $ph.original }}" download
+       title="Download original{{ with $ph.bytes }} ({{ lang.FormatNumber 1 (div (float .) 1048576) }} MB){{ end }}"
+       aria-label="Download original of photo {{ add $i 1 }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    {{- end }}
+    </div>
     {{- end }}
   </div>
 </article>

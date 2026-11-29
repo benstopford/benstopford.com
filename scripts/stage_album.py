@@ -15,9 +15,11 @@ from anywhere.
 
 import mimetypes
 import os
+import re
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -35,10 +37,22 @@ def main():
     subprocess.run(["hugo", "--minify", "-D", "--environment", "staging",
                     "--baseURL", base, "-d", str(out)], cwd=album.REPO, env=env, check=True)
 
-    files = [p for p in (out / "albums").rglob("*") if p.is_file()]
+    # CSS, JS and images go up before the pages that use them, so nobody
+    # opening a page mid-upload gets a 404 that Cloudflare then caches.
+    # Tag CSS/JS links with this run's time, so neither Cloudflare nor a
+    # browser can serve a copy (or a 404) cached from an earlier staging run.
+    stamp = str(int(time.time()))
+    for page in out.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        html = re.sub(r'((?:href|src)="?[^" >]+\.(?:css|js))(?=["\s>])', rf"\1?v={stamp}", html)
+        page.write_text(html, encoding="utf-8")
+
+    files = []
     for d in ("assets", "js"):
         files += [p for p in (out / d).rglob("*") if p.is_file()]
     files += [p for p in out.glob("favicon*") if p.is_file()]
+    files += [p for p in (out / "albums").rglob("*") if p.is_file() and p.suffix != ".html"]
+    files += [p for p in (out / "albums").rglob("*.html")]
 
     s3, bucket = album.r2_client()
     for p in files:
@@ -47,6 +61,10 @@ def main():
         if p.suffix in (".html", ".xml"):
             ctype += "; charset=utf-8"
         s3.upload_file(str(p), bucket, key, ExtraArgs={"ContentType": ctype, "CacheControl": "no-cache"})
+    # R2 doesn't serve index.html for a bare folder URL, so also store the
+    # index under "staging/albums/" for people who type the short address.
+    s3.upload_file(str(out / "albums" / "index.html"), bucket, PREFIX + "albums/",
+                   ExtraArgs={"ContentType": "text/html; charset=utf-8", "CacheControl": "no-cache"})
     print(f"Uploaded {len(files)} files. Review at {base}albums/index.html")
 
 
