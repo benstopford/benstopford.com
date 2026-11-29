@@ -11,7 +11,7 @@ sections:
       - text: "Github"
         url: "https://github.com/benstopford"
       - text: "Photography"
-        url: "https://www.flickr.com/photos/benstopford/albums/72157669650629005"
+        url: "/albums/"
       - text: "Full Bio"
         url: "/aboutme/"
 
