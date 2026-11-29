@@ -1,0 +1,55 @@
+/* Photo albums: layouts/albums/ */
+
+.album-meta { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 10px; color: var(--secondary); font-size: 15px; }
+.album-download-all { color: var(--primary); border: 1px solid var(--border); border-radius: 6px; padding: 4px 12px; text-decoration: none; }
+.album-download-all:hover { background: var(--tertiary); }
+
+/* Justified rows, like Flickr: every photo keeps its shape, each row is
+   scaled to fill the width, and rows are about --row tall. --r on each item
+   is its width / height. The ::after spacer stops the last row stretching. */
+.album-grid { --row: 250px; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 24px;
+  width: min(1400px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+.album-grid::after { content: ""; flex-grow: 999999; }
+.album-cell { position: relative; flex-grow: calc(var(--r) * 100); flex-basis: calc(var(--r) * var(--row)); aspect-ratio: var(--r); }
+.album-item { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--tertiary); box-shadow: none; }
+.album-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; transition: transform .2s ease; }
+.album-cell:hover .album-item img { transform: scale(1.03); }
+/* Download button on each thumbnail: shows on hover (always on touch screens). */
+.album-dl { position: absolute; right: 8px; bottom: 8px; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.55); color: #fff; box-shadow: none; opacity: 0; transition: opacity .15s ease; }
+.album-dl:hover { background: rgba(0,0,0,.8); }
+.album-cell:hover .album-dl, .album-dl:focus-visible { opacity: 1; }
+@media (hover: none) { .album-dl { opacity: .85; width: 30px; height: 30px; right: 5px; bottom: 5px; } }
+@media (max-width: 900px) { .album-grid { --row: 180px; } }
+@media (max-width: 600px) { .album-grid { --row: 120px; gap: 3px; width: calc(100vw - 16px); } }
+
+/* Album index: cover tiles with the title over the photo, like Flickr. */
+.album-index { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px;
+  width: min(1400px, 100vw - 32px); position: relative; left: 50%; transform: translateX(-50%); }
+.album-card { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--tertiary);
+  color: #fff; text-decoration: none; box-shadow: none; }
+.album-card img { width: 100%; height: 100%; object-fit: cover; margin: 0; transition: transform .25s ease; }
+.album-card:hover img { transform: scale(1.04); }
+.album-card-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 12px; display: flex; flex-direction: column; gap: 2px;
+  background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+.album-card-title { font-weight: 600; font-size: 17px; line-height: 1.25; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.album-card-meta { font-size: 13px; opacity: .9; }
+@media (max-width: 600px) { .album-index { width: calc(100vw - 16px); gap: 6px; } }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.94); color: #eee; touch-action: pan-y pinch-zoom; }
+.lightbox[hidden] { display: none; }
+.lightbox-stage { position: absolute; inset: 0 0 52px 0; display: flex; align-items: center; justify-content: center; }
+.lightbox-img { max-width: 100vw; max-height: calc(100vh - 52px); max-height: calc(100dvh - 52px); width: auto; height: auto; object-fit: contain; margin: 0; user-select: none; }
+.lightbox-btn { position: absolute; background: rgba(0,0,0,.35); color: #fff; border: 0; cursor: pointer; font-size: 40px; line-height: 1; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.lightbox-btn:hover { background: rgba(255,255,255,.15); }
+.lightbox-close { top: 12px; right: 12px; font-size: 34px; }
+.lightbox-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; display: flex; align-items: center; gap: 18px; padding: 0 18px; font-size: 14px; }
+.lightbox-caption { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lightbox-download { color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 6px; padding: 5px 12px; text-decoration: none; white-space: nowrap; box-shadow: none; }
+.lightbox-download:hover { background: rgba(255,255,255,.12); }
+.lightbox-download[hidden] { display: none; }
+@media (hover: none) { .lightbox-prev, .lightbox-next { display: none; } }
+body.lightbox-open { overflow: hidden; }

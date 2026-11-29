@@ -6,6 +6,8 @@ theme = "PaperMod"
 [permalinks]
   posts = "/:year/:month/:day/:slug/"
   pages = "/:year/:month/:day/:slug/"
+  # Photo albums. URL still to be decided; change this line to move them.
+  albums = "/albums/:slug/"
 
 [markup.goldmark.renderer]
   unsafe = true
@@ -19,6 +21,13 @@ theme = "PaperMod"
   ShowReadingTime = true
   ShowPostNavLinks = true
   ShowBreadCrumbs = true
+
+# Photo albums (layouts/albums/, scripts/album.py).
+# originalsBaseURL is the public URL of the Cloudflare R2 bucket that holds the
+# full-size originals and the per-album zips, e.g. "https://photos.benstopford.com"
+# or "https://pub-xxxx.r2.dev". Until it is set, album pages have no download links.
+[params.albums]
+  originalsBaseURL = "https://photos.benstopford.com"
 
 [menu]
   [[menu.main]]

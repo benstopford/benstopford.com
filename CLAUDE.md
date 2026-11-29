@@ -15,6 +15,15 @@ Ben Stopford's personal site and blog. It was migrated from WordPress to Hugo in
 - Custom header: `layouts/partials/header.html`.
 - `static/uploads/`: PDFs, slides and downloads. `static/old/`: the pre-WordPress site, kept as-is.
 
+## Photo albums
+- Shared photo albums live in `content/albums/<slug>/` (page bundle). `images/` holds web-size copies (2560px, no EXIF/GPS) that Hugo turns into thumbnails; full-size originals and a zip of the album are in a Cloudflare R2 bucket under `<slug>/`.
+- Review before merging: `python3 scripts/stage_album.py` uploads a noindex copy of the album pages to R2 under `staging/` (https://photos.benstopford.com/staging/albums/index.html).
+- Make one with `python3 scripts/album.py <folder> --title "..."` (needs `pip install Pillow boto3`, plus `pillow-heif` for HEIC). Flags: `--draft`, `--unlisted`, `--no-upload`, `--force`, `--size`. R2 credentials go in `.r2.env` (gitignored): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
+- Templates: `layouts/albums/single.html` and `list.html`, lightbox in `assets/js/album-lightbox.js`, styles in `assets/css/extended/albums.css`.
+- `/albums/` (`layouts/albums/list.html`) is the album index, reached from the homepage only by the Photography link in `data/homepage.yaml` (no menu item, Ben's choice): a cover tile per album, newest first. `albumCover` in front matter picks the cover (not `cover`, which PaperMod uses).
+- Albums are listed on `/albums/` by default (Ben's choice, Nov 2026). `--unlisted` makes one link-only: `noindex`, not in the sitemap or on `/albums/`. No album appears on the homepage or in the feeds.
+- R2 bucket `benstopford-photos`, public at https://photos.benstopford.com (`params.albums.originalsBaseURL` in `hugo.toml`). Downloads are plain links; the script sets `Content-Disposition: attachment`, so no CORS policy is needed. The album URL path is `permalinks.albums`.
+
 ## Old URL compatibility
 GitHub Pages can't do server-side redirects, so:
 - `/category/<name>/` and `/tag/<name>/` are static meta-refresh pages under `static/category/` and `static/tag/`, pointing at `/categories/<name>/` and `/tags/<name>/` (or `/posts/` for categories that no longer exist).
