@@ -94,6 +94,65 @@
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
   });
 
+  // On phones and tablets, "download" opens the share sheet with the photo
+  // attached, so iOS offers "Save Image" (into Photos) instead of putting a
+  // file in Files. This needs the original fetched from R2 (CORS). If the
+  // fetch fails, it falls back to the ordinary download.
+  var canShareFiles = false;
+  try {
+    canShareFiles = window.matchMedia('(hover: none)').matches && !!navigator.canShare &&
+      navigator.canShare({ files: [new File([''], 'x.jpg', { type: 'image/jpeg' })] });
+  } catch (err) { canShareFiles = false; }
+
+  if (canShareFiles) {
+    var ready = {}; // url -> File, kept for a second tap if iOS needs one
+
+    function setLabel(a, text) {
+      if (a.classList.contains('lightbox-download')) {
+        if (!a.dataset.label) a.dataset.label = a.textContent;
+        a.textContent = text || a.dataset.label;
+      }
+      a.classList.toggle('is-busy', text === 'Preparing…');
+      a.classList.toggle('is-ready', text === 'Tap to save');
+    }
+
+    function share(a, file) {
+      return navigator.share({ files: [file] }).then(function () {
+        setLabel(a, null);
+      }, function (err) {
+        if (err && err.name === 'NotAllowedError') {
+          // The fetch took too long for iOS to count it as part of the tap.
+          setLabel(a, 'Tap to save');
+        } else {
+          setLabel(a, null); // cancelled
+        }
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.album-dl, .lightbox-download');
+      if (!a || !a.href) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var url = a.href;
+      if (ready[url]) { share(a, ready[url]); return; }
+      if (a.classList.contains('is-busy')) return;
+      setLabel(a, 'Preparing…');
+      fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'share=1', { mode: 'cors', cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then(function (blob) {
+          var name = url.split('/').pop().split('?')[0];
+          var file = new File([blob], name, { type: blob.type || 'image/jpeg' });
+          ready[url] = file;
+          return share(a, file);
+        })
+        .catch(function () {
+          setLabel(a, null);
+          window.location.href = url; // plain download
+        });
+    }, true);
+  }
+
   // A link like /albums/name/#12 opens straight at photo 12.
   var n = parseInt(location.hash.slice(1), 10);
   if (n >= 1 && n <= items.length) open(n - 1);

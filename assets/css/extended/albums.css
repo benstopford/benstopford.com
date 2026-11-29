@@ -53,3 +53,7 @@
 .lightbox-download[hidden] { display: none; }
 @media (hover: none) { .lightbox-prev, .lightbox-next { display: none; } }
 body.lightbox-open { overflow: hidden; }
+.album-dl.is-busy { opacity: 1; animation: album-pulse 1s ease-in-out infinite; }
+.album-dl.is-ready { opacity: 1; background: #2a7d46; }
+@keyframes album-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .album-dl.is-busy { animation: none; } }
