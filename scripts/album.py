@@ -23,6 +23,7 @@ root (gitignored):
     R2_ACCESS_KEY_ID=...
     R2_SECRET_ACCESS_KEY=...
     R2_BUCKET=...
+    R2_ENDPOINT=...   (optional; defaults to https://<account>.r2.cloudflarestorage.com)
 
 Needs: pip install Pillow boto3   (and pillow-heif for iPhone HEIC photos)
 """
@@ -180,7 +181,8 @@ def r2_client():
         sys.exit("boto3 is not installed: pip install boto3")
     s3 = boto3.client(
         "s3",
-        endpoint_url=f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
+        endpoint_url=os.environ.get("R2_ENDPOINT")
+        or f"https://{os.environ['R2_ACCOUNT_ID']}.r2.cloudflarestorage.com",
         aws_access_key_id=os.environ["R2_ACCESS_KEY_ID"],
         aws_secret_access_key=os.environ["R2_SECRET_ACCESS_KEY"],
         region_name="auto",

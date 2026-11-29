@@ -21,7 +21,7 @@ Ben Stopford's personal site and blog. It was migrated from WordPress to Hugo in
 - Templates: `layouts/albums/single.html` and `list.html`, lightbox in `assets/js/album-lightbox.js`, styles in `assets/css/extended/albums.css`.
 - `/albums/` (`layouts/albums/list.html`) is the album index, reached from the homepage only by the Photography link in `data/homepage.yaml` (no menu item, Ben's choice): a cover tile per album, newest first. `albumCover` in front matter picks the cover (not `cover`, which PaperMod uses).
 - Albums are listed on `/albums/` by default (Ben's choice, Nov 2026). `--unlisted` makes one link-only: `noindex`, not in the sitemap or on `/albums/`. No album appears on the homepage or in the feeds.
-- Config in `hugo.toml`: `permalinks.albums` (URL path) and `params.albums.originalsBaseURL` (R2 public URL). Both still to be decided; with no base URL the pages build but have no download links.
+- R2 bucket `benstopford-photos`, public at https://photos.benstopford.com (`params.albums.originalsBaseURL` in `hugo.toml`). Downloads are plain links; the script sets `Content-Disposition: attachment`, so no CORS policy is needed. The album URL path is `permalinks.albums`.
 
 ## Old URL compatibility
 GitHub Pages can't do server-side redirects, so:

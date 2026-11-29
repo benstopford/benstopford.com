@@ -27,7 +27,7 @@ theme = "PaperMod"
 # full-size originals and the per-album zips, e.g. "https://photos.benstopford.com"
 # or "https://pub-xxxx.r2.dev". Until it is set, album pages have no download links.
 [params.albums]
-  originalsBaseURL = ""
+  originalsBaseURL = "https://photos.benstopford.com"
 
 [menu]
   [[menu.main]]
