@@ -214,8 +214,8 @@ def main():
     ap.add_argument("--slug", help="URL name and R2 folder (default: from the title)")
     ap.add_argument("--date", help="album date, YYYY-MM-DD (default: when the first photo was taken)")
     ap.add_argument("--description", default="", help="one line shown under the title")
-    ap.add_argument("--listed", action="store_true",
-                    help="show the album on the /albums/ index (default: link only)")
+    ap.add_argument("--unlisted", action="store_true",
+                    help="keep the album off the /albums/ index: link only, hidden from search engines")
     ap.add_argument("--draft", action="store_true", help="mark the page as a draft so it isn't published yet")
     ap.add_argument("--size", type=int, default=2560, help="long edge of the web copies in pixels (default 2560)")
     ap.add_argument("--quality", type=int, default=82, help="JPEG quality of the web copies (default 82)")
@@ -279,7 +279,7 @@ def main():
 
     date = (dt.datetime.strptime(args.date, "%Y-%m-%d") if args.date
             else min(p["when"] for p in photos)).replace(microsecond=0)
-    write_page(page_dir / "index.md", title, date, args.description, slug, zip_info, photos, args.listed, args.draft)
+    write_page(page_dir / "index.md", title, date, args.description, slug, zip_info, photos, not args.unlisted, args.draft)
 
     web_mb = sum(f.stat().st_size for f in (page_dir / "images").iterdir()) / 1048576
     print(f"\nDone: {page_dir.relative_to(REPO)}/index.md, {len(photos)} photos, "

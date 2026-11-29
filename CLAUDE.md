@@ -17,9 +17,10 @@ Ben Stopford's personal site and blog. It was migrated from WordPress to Hugo in
 
 ## Photo albums
 - Shared photo albums live in `content/albums/<slug>/` (page bundle). `images/` holds web-size copies (2560px, no EXIF/GPS) that Hugo turns into thumbnails; full-size originals and a zip of the album are in a Cloudflare R2 bucket under `<slug>/`.
-- Make one with `python3 scripts/album.py <folder> --title "..."` (needs `pip install Pillow boto3`, plus `pillow-heif` for HEIC). Flags: `--draft`, `--listed`, `--no-upload`, `--force`, `--size`. R2 credentials go in `.r2.env` (gitignored): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
+- Make one with `python3 scripts/album.py <folder> --title "..."` (needs `pip install Pillow boto3`, plus `pillow-heif` for HEIC). Flags: `--draft`, `--unlisted`, `--no-upload`, `--force`, `--size`. R2 credentials go in `.r2.env` (gitignored): `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET`.
 - Templates: `layouts/albums/single.html` and `list.html`, lightbox in `assets/js/album-lightbox.js`, styles in `assets/css/extended/albums.css`.
-- Albums are unlisted by default: link only, `noindex`, not in feeds, sitemap or the homepage. `--listed` puts one on `/albums/`.
+- `/albums/` (`layouts/albums/list.html`) is the album index: a cover tile per album, newest first. `albumCover` in front matter picks the cover (not `cover`, which PaperMod uses).
+- Albums are listed on `/albums/` by default (Ben's choice, Nov 2026). `--unlisted` makes one link-only: `noindex`, not in the sitemap or on `/albums/`. No album appears on the homepage or in the feeds.
 - Config in `hugo.toml`: `permalinks.albums` (URL path) and `params.albums.originalsBaseURL` (R2 public URL). Both still to be decided; with no base URL the pages build but have no download links.
 
 ## Old URL compatibility

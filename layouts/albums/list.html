@@ -1,7 +1,7 @@
 {{- define "main" }}
 {{- /* Album index, like Flickr's albums page: a cover per album with its
-       title and photo count. Only albums with build.list = "local"
-       (scripts/album.py --listed) appear here; unlisted ones are link-only. */ -}}
+       title and photo count. Albums made with scripts/album.py --unlisted
+       (build.list = "never") are link-only and do not appear here. */ -}}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
   {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
