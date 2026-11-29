@@ -15,6 +15,7 @@
 
 <article class="post-single album">
   <header class="post-header">
+    {{- with .Parent }}<div class="breadcrumbs"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>{{ end }}
     <h1 class="post-title">{{ .Title }}</h1>
     {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
     <div class="album-meta">

@@ -4,17 +4,12 @@ date: 2026-08-10T09:15:00
 draft: true  # only shown by `hugo server -D`; delete this line to publish
 description: "A test album to check the layout. Delete when the first real album is in."
 albumKey: "sample-album"
-# cover: file name from the photos list to use on the albums index
+# albumCover: file name from the photos list to use on the albums index
 zip:
   file: "sample-album.zip"
   bytes: 5107572
-# Unlisted: reachable by its link only. Not on /albums/, the homepage,
-# feeds, the sitemap or search engines.
 build:
-  list: never
-robotsNoIndex: true
-sitemap:
-  disable: true
+  list: local
 photos:
   - file: "img_4101.jpg"
     original: "img_4101.jpg"

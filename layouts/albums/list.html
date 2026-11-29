@@ -1,25 +1,32 @@
 {{- define "main" }}
+{{- /* Album index, like Flickr's albums page: a cover per album with its
+       title and photo count. Only albums with build.list = "local"
+       (scripts/album.py --listed) appear here; unlisted ones are link-only. */ -}}
 <header class="page-header">
   <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
 </header>
-{{- with .RegularPages }}
+{{- with .RegularPages.ByDate.Reverse }}
 <div class="album-index">
   {{- range . }}
   {{- $p := . }}
+  {{- $photos := $p.Params.photos | default slice }}
   {{- $c := "" }}
-  {{- with $p.Params.cover }}{{ $c = $p.Resources.Get (printf "images/%s" .) }}{{ end }}
-  {{- if not $c }}{{ with index ($p.Params.photos | default slice) 0 }}{{ $c = $p.Resources.Get (printf "images/%s" .file) }}{{ end }}{{ end }}
+  {{- with $p.Params.albumCover }}{{ $c = $p.Resources.Get (printf "images/%s" .) }}{{ end }}
+  {{- if not $c }}{{ with index $photos 0 }}{{ $c = $p.Resources.Get (printf "images/%s" .file) }}{{ end }}{{ end }}
   <a class="album-card" href="{{ $p.RelPermalink }}">
     {{- with $c }}
-    {{- $t := .Fill "600x400 Smart q80 webp" }}
-    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy">
+    {{- $t := .Fill "720x480 Smart q78 webp" }}
+    <img src="{{ $t.RelPermalink }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="" loading="lazy" decoding="async">
     {{- end }}
-    <span class="album-card-title">{{ $p.Title }}</span>
-    <span class="album-card-meta">{{ $p.Date.Format "January 2006" }} · {{ len ($p.Params.photos | default slice) }} photos</span>
+    <span class="album-card-text">
+      <span class="album-card-title">{{ $p.Title }}</span>
+      <span class="album-card-meta">{{ len $photos }} photos · {{ $p.Date.Format "Jan 2006" }}</span>
+    </span>
   </a>
   {{- end }}
 </div>
 {{- else }}
-<p>No public albums yet.</p>
+<p>No albums yet.</p>
 {{- end }}
 {{- end }}

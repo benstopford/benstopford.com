@@ -139,7 +139,7 @@ def write_page(path, title, date, description, slug, zip_info, photos, listed, d
         lines.append(f"description: {yaml_str(description)}")
     lines += [
         f"albumKey: {yaml_str(slug)}",
-        "# cover: file name from the photos list to use on the albums index",
+        "# albumCover: file name from the photos list to use on the albums index",
         "zip:",
         f"  file: {yaml_str(zip_info['file'])}",
         f"  bytes: {zip_info['bytes']}",
